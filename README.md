@@ -2,7 +2,11 @@
 
 A Flask/OpenCV learning project featuring an MJPEG webcam-streaming demo plus routing/template exercises. Despite the repository name, it has no face-detection or face-identification model; no recognition accuracy is claimed.
 
-**Privacy note:** the original `app.py` opens camera 0 at module import, streams without authentication, and runs Flask debug mode if launched directly. Use only on a trusted computer and never expose it on a network. A [review branch](https://github.com/Ape12b/face_recognition_flask/tree/portfolio-audit-2026-12-31) changes that lifecycle to explicit start/stop, lazy opening, release on client disconnect and loopback-only server configuration. It includes synthetic camera tests.
+## Run locally (optional, requires a webcam)
+
+Install the packages in `requirements.txt`, run `python app.py`, then visit the loopback URL displayed by Flask. Press **Start camera** to open a stream, **Stop camera** to end it. The server binds to 127.0.0.1 and debug mode is off. There is no authentication: keep it on your trusted local computer. Camera frames are not deliberately persisted by the server.
+
+`python -m unittest -v` runs three data-free stream lifecycle tests with fake camera/encoder objects. Live Flask/OpenCV streaming and a real webcam have not been tested in this audit; no webcam was activated.
 
 ## Project map
 

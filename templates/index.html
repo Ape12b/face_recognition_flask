@@ -1,29 +1,32 @@
-<!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title></title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
-    </head>
-    <body>
-        <h1>
-            Live streaming!
-        </h1>
-
-        <div>
-            <img src="{{ url_for('video') }}" width=50% />
-        </div>
-        <!--[if lt IE 7]>
-            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
-        <![endif]-->
-        
-        <script src="" async defer></script>
-    </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local webcam stream</title>
+</head>
+<body>
+  <h1>Local webcam stream</h1>
+  <p>Press Start camera to stream from this computer. Stop camera or close the page to disconnect. No frames are saved by the app.</p>
+  <button id="start" type="button">Start camera</button>
+  <button id="stop" type="button" disabled>Stop camera</button>
+  <div><img id="preview" alt="Local camera preview" style="max-width: 100%" hidden></div>
+  <script>
+    const preview = document.getElementById("preview");
+    const start = document.getElementById("start");
+    const stop = document.getElementById("stop");
+    start.onclick = () => {
+      preview.src = {{ url_for('video') | tojson }};
+      preview.hidden = false;
+      start.disabled = true;
+      stop.disabled = false;
+    };
+    stop.onclick = () => {
+      preview.removeAttribute("src");
+      preview.hidden = true;
+      start.disabled = false;
+      stop.disabled = true;
+    };
+  </script>
+</body>
 </html>
